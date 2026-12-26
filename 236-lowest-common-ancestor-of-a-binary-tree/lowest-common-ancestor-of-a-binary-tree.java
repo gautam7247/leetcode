@@ -8,33 +8,23 @@
  * }
  */
 class Solution {
-
-    public boolean contains(TreeNode root, TreeNode node) {
-        if (root == null) return false;
-
-        if (root == node) return true;
-
-        return contains(root.left, node) ||
-               contains(root.right, node);
-    }
-
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
 
-        if (root == null) return null;
-
-        if (root == p || root == q) return root;
-
-        boolean leftp = contains(root.left, p);
-        boolean leftq = contains(root.left, q);
-
-        if (leftp && leftq) {
-            return lowestCommonAncestor(root.left, p, q);
+        // Base case
+        if (root == null || root == p || root == q) {
+            return root;
         }
 
-        if (!leftp && !leftq) {
-            return lowestCommonAncestor(root.right, p, q);
+        // Search in left and right subtree
+        TreeNode left = lowestCommonAncestor(root.left, p, q);
+        TreeNode right = lowestCommonAncestor(root.right, p, q);
+
+        // If both sides return a node, current root is LCA
+        if (left != null && right != null) {
+            return root;
         }
 
-        return root;
+        // Otherwise return the non-null side
+        return left != null ? left : right;
     }
 }
